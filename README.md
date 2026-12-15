@@ -1,5 +1,13 @@
 # DumasTrekk — Plataforma de Expedições, Loja e Reservas
 
+![Versão](https://img.shields.io/badge/version-v1.1.0-blue?style=for-the-badge)
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4.x-000000?style=for-the-badge&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon%20%2F%20Docker-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Mercado Pago](https://img.shields.io/badge/Mercado%20Pago-Checkout%20Pro-009EE3?style=for-the-badge&logo=mercadopago&logoColor=white)
+![Testes](https://img.shields.io/badge/tests-21%20passing-brightgreen?style=for-the-badge)
+![SemVer](https://img.shields.io/badge/SemVer-2.0.0-purple?style=for-the-badge)
+
 Aplicação full-stack da **DumasTrekk** para hospedagem própria ou serverless (Vercel + Neon PostgreSQL), reunindo site institucional (destinos, quiz, galeria, FAQ), **loja** com carrinho e controle de estoque, **reservas de viagens/passeios** com controle de vagas, **painel administrativo** autenticado por JWT e integração **Mercado Pago (Checkout Pro / Pix / Cartão)** com blindagem contra reservas sem pagamento.
 
 - **Versão atual:** `v1.1.0`
