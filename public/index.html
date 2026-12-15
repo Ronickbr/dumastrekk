@@ -372,11 +372,11 @@
 
 <!-- administração -->
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-  <div class="modal big-modal" style="max-width:1020px">
+  <div class="modal big-modal" id="adminModal" style="max-width:1020px">
     <button class="close-btn" id="adminClose" aria-label="Fechar administração">✕</button>
     <div class="modal-body">
       <h3 id="adminTitle">Administração DumasTrekk</h3>
-      <p class="pay-note"><b>Área restrita:</b> faça login para cadastrar viagens, produtos e configurações. Tudo fica salvo no <b>banco de dados PostgreSQL</b> e aparece para todos os visitantes. Preços e vagas marcados como “exemplo” precisam ser confirmados antes de divulgar.</p>
+      <p class="pay-note" id="adminNote"><b>Painel administrativo:</b> gerencie viagens, produtos, pedidos, reservas e configurações do site em tempo real.</p>
       <div class="booking-steps" id="adminTabs" role="tablist" aria-label="Seções da administração">
         <button type="button" class="chip" data-admin-tab="viagens" aria-pressed="true">Viagens e passeios</button>
         <button type="button" class="chip" data-admin-tab="produtos" aria-pressed="false">Produtos da loja</button>

@@ -967,12 +967,13 @@ var confirmDelete = null, adminImageData = null;
 var adminOverlay = document.getElementById("adminOverlay");
 async function openAdmin(){
   adminOverlay.classList.add("open"); document.body.style.overflow = "hidden";
-  document.getElementById("adminClose").focus();
   if(adminToken()){
     try{ await loadAdminData(); renderAllPublic(); }
     catch(e){ setAdminToken(""); toast("Sessão expirada. Faça login de novo."); }
   }
   renderAdmin();
+  var focusTarget = adminToken() ? document.getElementById("adminClose") : document.getElementById("login-email");
+  if(focusTarget) focusTarget.focus();
 }
 function closeAdmin(){ adminOverlay.classList.remove("open"); document.body.style.overflow = ""; }
 document.getElementById("adminOpen").addEventListener("click", openAdmin);
@@ -1039,18 +1040,31 @@ function statusPill(t){
 }
 
 function adminLoginHtml(){
-  return '<form class="admin-form" id="loginForm"><h4>Login da administração</h4>'
-    + '<p style="color:var(--muted)">Use o e-mail e a senha definidos no servidor (ADMIN_EMAIL / ADMIN_PASSWORD no .env).</p>'
-    + '<div class="config-grid">'
-    + field("E-mail","login-email","","email",'autocomplete="username"')
-    + field("Senha","login-pass","","password",'autocomplete="current-password"')
-    + "</div>"
-    + '<div class="booking-actions"><button class="btn btn-brand" type="submit">Entrar</button></div></form>';
+  return '<div class="admin-login-badge">'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+    + 'Área restrita</div>'
+    + '<p class="admin-login-sub">Entre com seu e-mail e senha de administrador para gerenciar viagens, produtos e reservas.</p>'
+    + '<form class="admin-form admin-login-form" id="loginForm">'
+    + '<div class="field"><label for="login-email">E-mail</label>'
+    + '<input id="login-email" type="email" autocomplete="username" placeholder="seu@email.com" required></div>'
+    + '<div class="field"><label for="login-pass">Senha</label>'
+    + '<div class="pass-wrap">'
+    + '<input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" required>'
+    + '<button type="button" class="pass-toggle" id="togglePass" aria-label="Mostrar senha" aria-pressed="false">'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+    + '</button></div></div>'
+    + '<div class="form-error" id="loginError" role="alert"></div>'
+    + '<button class="btn btn-brand" id="loginSubmit" type="submit">Entrar</button></form>';
 }
 function renderAdmin(){
   var el = document.getElementById("adminContent");
-  document.getElementById("adminTabs").style.display = adminToken() ? "" : "none";
-  if(!adminToken()){ el.innerHTML = adminLoginHtml(); bindAdmin(); return; }
+  var loggedIn = !!adminToken();
+  var modal = document.getElementById("adminModal");
+  var note = document.getElementById("adminNote");
+  if(modal) modal.classList.toggle("admin-login-mode", !loggedIn);
+  if(note) note.style.display = loggedIn ? "" : "none";
+  document.getElementById("adminTabs").style.display = loggedIn ? "" : "none";
+  if(!loggedIn){ el.innerHTML = adminLoginHtml(); bindAdmin(); return; }
   var head = '<div style="display:flex;justify-content:flex-end;margin-bottom:8px">'
     + '<button class="btn btn-outline" id="adminLogout" type="button" style="padding:8px 18px;min-height:40px">Sair</button></div>';
   if(adminTab === "viagens") el.innerHTML = head + adminTripsHtml();
@@ -1221,9 +1235,25 @@ function bindAdmin(){
   bindImageUpload();
   var el = document.getElementById("adminContent");
 
+  var togglePass = document.getElementById("togglePass");
+  if(togglePass) togglePass.addEventListener("click", function(){
+    var inp = document.getElementById("login-pass");
+    var show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    togglePass.setAttribute("aria-pressed", show ? "true" : "false");
+    togglePass.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
+    togglePass.innerHTML = show
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  });
+
   var loginForm = document.getElementById("loginForm");
   if(loginForm) loginForm.addEventListener("submit", async function(e){
     e.preventDefault();
+    var errBox = document.getElementById("loginError");
+    var submitBtn = document.getElementById("loginSubmit");
+    if(errBox){ errBox.classList.remove("show"); errBox.textContent = ""; }
+    if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = "Entrando..."; }
     try{
       var data = await api("/api/admin/login", { method:"POST", body:{
         email: document.getElementById("login-email").value.trim(),
@@ -1231,7 +1261,11 @@ function bindAdmin(){
       }});
       setAdminToken(data.token);
       await refreshAdmin("Login feito ✓ Bem-vindo(a) à administração.");
-    }catch(err){ toast(err.message); }
+    }catch(err){
+      if(errBox){ errBox.textContent = err.message; errBox.classList.add("show"); }
+      else toast(err.message);
+      if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = "Entrar"; }
+    }
   });
   var logout = document.getElementById("adminLogout");
   if(logout) logout.addEventListener("click", async function(){

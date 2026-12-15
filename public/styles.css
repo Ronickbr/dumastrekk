@@ -257,7 +257,8 @@ footer ul a:hover{color:#fff}
 .highlights{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 24px;padding:0;list-style:none}
 .highlights li{background:var(--surface2);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.88rem}
 .modal .actions{display:flex;flex-wrap:wrap;gap:11px}
-.close-btn{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(8,24,17,.72);color:#fff;font-size:1.25rem;line-height:1;z-index:2}
+.close-btn{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(8,24,17,.72);color:#fff;font-size:1.25rem;line-height:1;z-index:2;transition:background .18s ease,transform .18s ease}
+.close-btn:hover{background:rgba(8,24,17,.9);transform:scale(1.04)}
 .lightbox{max-width:920px;width:100%;position:relative;animation:pop .28s ease}
 .lightbox img{width:100%;max-height:80dvh;object-fit:contain;border-radius:20px;background:#000}
 .lightbox figcaption{color:#fff;text-align:center;font-weight:700;padding:16px 60px 0;font-size:1.05rem}
@@ -385,6 +386,23 @@ footer ul a:hover{color:#fff}
 .admin-form h4{margin:0 0 16px;font-size:1.15rem}
 .admin-form textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);min-height:76px;resize:vertical}
 .admin-form input,.admin-form select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);min-height:48px}
+.modal.admin-login-mode{max-width:460px!important}
+.modal.admin-login-mode .modal-body{padding:30px clamp(22px,4.5vw,34px) 32px}
+.modal.admin-login-mode #adminTitle{font-size:1.65rem;padding-right:42px;margin-bottom:8px}
+.admin-login-badge{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);color:var(--brand);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;letter-spacing:.02em;margin-bottom:12px}
+.admin-login-badge svg{width:14px;height:14px;flex:none}
+.admin-login-sub{margin:0 0 20px;color:var(--muted);font-size:.94rem;line-height:1.45}
+.admin-login-form{margin:0;padding:0;border:0;background:transparent}
+.admin-login-form .field{margin-bottom:14px}
+.pass-wrap{position:relative;display:flex;align-items:center}
+.pass-wrap input{padding-right:48px}
+.pass-toggle{position:absolute;right:6px;width:38px;height:38px;min-height:38px;border:0;background:transparent;color:var(--muted);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;transition:color .15s ease,background .15s ease}
+.pass-toggle:hover{color:var(--ink);background:var(--surface2)}
+.pass-toggle svg{width:19px;height:19px}
+.form-error{display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:12px;padding:10px 14px;font-size:.88rem;font-weight:600;margin:0 0 14px}
+.form-error.show{display:block}
+@media(prefers-color-scheme:dark){.form-error{background:#3a1616;color:#fca5a5;border-color:#7f1d1d}}
+.admin-login-form .btn-brand{width:100%;margin-top:4px}
 .trip-details{margin:0 0 14px;color:var(--muted);font-size:.92rem}
 .trip-details summary{cursor:pointer;font-weight:700;color:var(--brand);padding:8px 0}
 .trip-details ul{margin:6px 0 10px;padding-left:20px}
