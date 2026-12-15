@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="DumasTrekk — ecoturismo e viagens em grupo pelo Brasil e pelo mundo. Roteiros diferenciados e autênticos, mais de 9 anos de estrada e mais de 8.000 viajantes.">
+<link rel="icon" href="/assets/img-453b1f60d268.jpg">
+<title>DumasTrekk — Um novo conceito em ecoturismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="DumasTrekk — início">
+      <img src="/assets/img-453b1f60d268.jpg" alt="Logo da DumasTrekk: bússola com montanhas ao pôr do sol" width="46" height="46">
+      <span>DumasTrekk<small>Turismo de aventura</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+      <a href="#destinos">Destinos</a>
+      <a href="#saidas">Próximas saídas</a>
+      <a href="#loja">Loja</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#faq">Dúvidas</a>
+      <button class="cart-btn" id="cartOpen" aria-label="Abrir carrinho da loja">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Carrinho <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a class="btn btn-wa" style="padding:11px 20px;min-height:44px" target="_blank" rel="noopener"
+         href="https://wa.me/5521981895041?text=Ol%C3%A1%2C%20DumasTrekk!%20Quero%20saber%20mais%20sobre%20as%20viagens%20em%20grupo.">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"><img src="/assets/img-48f7caa0f1c7.jpg" alt="Amanhecer sobre as montanhas do Parque Nacional do Caparaó, no Pico da Bandeira" fetchpriority="high"></div>
+    <div class="wrap hero-inner">
+      <span class="hero-badge"><span class="dot" aria-hidden="true"></span> @dumastrekk · conta verificada no Instagram</span>
+      <h1>Um novo conceito em <em>ecoturismo</em></h1>
+      <p class="lead">Viagens em grupo com roteiros diferenciados e autênticos — das cachoeiras do Brasil aos desertos e montanhas do mundo. Você só precisa chegar: a trilha, a turma e a história a gente constrói junto.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="#reservas">Reservar e pagar online</a>
+        <a class="btn btn-ghost" href="#loja">Loja DumasTrekk</a>
+        <a class="btn btn-ghost" href="#quiz">Descobrir minha viagem →</a>
+      </div>
+      <div class="hero-stats" aria-label="Números da DumasTrekk">
+        <div class="stat"><b><span data-count="9" data-prefix="+">+0</span></b><span>anos de estrada</span></div>
+        <div class="stat"><b><span data-count="8000" data-prefix="+">+0</span></b><span>viajantes em grupo</span></div>
+        <div class="stat"><b><span data-count="12857">0</span></b><span>seguidores no Instagram</span></div>
+        <div class="stat"><b><span data-count="601">0</span></b><span>publicações de aventura</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- SOBRE -->
+  <section aria-labelledby="sobre-title">
+    <div class="wrap sobre">
+      <div class="sobre-photos reveal">
+        <img class="main" src="/assets/img-8337ecf3c7e0.jpg" alt="Lagoas de água azul entre as dunas brancas dos Lençóis Maranhenses" loading="lazy">
+        <img class="float" src="/assets/img-5825d916a29c.webp" alt="Fervedouro de águas cristalinas cercado de mata no Jalapão" loading="lazy">
+        <img class="sobre-logo" src="/assets/img-453b1f60d268.jpg" alt="" loading="lazy">
+      </div>
+      <div class="reveal">
+        <p class="kicker" style="font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--accent);margin:0 0 10px">Quem leva você</p>
+        <h2 id="sobre-title" style="font-size:clamp(1.9rem,4.4vw,3rem);margin:0 0 14px">Especialistas em viagens em grupo, apaixonados por natureza</h2>
+        <p>Há mais de 9 anos a DumasTrekk leva turmas para conhecer o Brasil de verdade — e, cada vez mais, o mundo. São mais de 8.000 viajantes que já trocaram o roteiro óbvio por trilhas, cachoeiras, dunas, rios e montanhas com uma equipe que conhece o caminho.</p>
+        <p>Do passeio de barco no Rio ao Salar de Uyuni, cada saída é pensada para você viver o destino com calma, segurança e boa companhia — sem precisar montar nada sozinho.</p>
+        <div class="pillars">
+          <div class="pillar"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Viagens em grupo</b><p>Turmas que viram amigos de trilha — ninguém viaja sozinho, mesmo indo sozinho.</p></div>
+          <div class="pillar"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Roteiros autênticos</b><p>Destinos diferenciados, fora do circuito comum, pelo Brasil e pelo mundo.</p></div>
+          <div class="pillar"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Experiência de estrada</b><p>Mais de 9 anos operando ecoturismo e mais de 8.000 viajantes atendidos.</p></div>
+          <div class="pillar"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Atendimento direto</b><p>Você fala com a equipe no WhatsApp oficial e tira todas as dúvidas antes de embarcar.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINOS -->
+  <section id="destinos" aria-labelledby="destinos-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Para onde vamos</p>
+        <h2 id="destinos-title">Destinos que já fazem parte da nossa história</h2>
+        <p>Filtre pelo seu estilo de viagem ou busque pelo nome. Toque em um destino para ver os detalhes e chamar a equipe no WhatsApp.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar destinos">
+        <button class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-filter="brasil" aria-pressed="false">Brasil</button>
+        <button class="chip" data-filter="internacional" aria-pressed="false">Internacional</button>
+        <button class="chip" data-filter="montanha" aria-pressed="false">Montanha</button>
+        <button class="chip" data-filter="aguas" aria-pressed="false">Águas e cachoeiras</button>
+        <button class="chip" data-filter="praia" aria-pressed="false">Praia</button>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="Buscar destino… ex.: Jalapão" aria-label="Buscar destino pelo nome">
+        </div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="grid" id="destGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRÓXIMAS SAÍDAS -->
+  <section id="saidas" aria-labelledby="saidas-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Agenda aberta</p>
+        <h2 id="saidas-title">Próximas saídas</h2>
+        <p>As próximas aventuras divulgadas pela DumasTrekk. As vagas são por turma — reserve online ou fale direto com a equipe. Valores e vagas exibidos são de exemplo, a confirmar pela empresa.</p>
+      </div>
+      <div class="countdown reveal" aria-label="Contagem regressiva para a próxima saída">
+        <p>⏳ Faltam para o <b>passeio de barco no Rio de Janeiro</b> (26 de dezembro):</p>
+        <div class="clock" id="clock" aria-hidden="true">
+          <div><b id="cd-d">–</b><span>dias</span></div>
+          <div><b id="cd-h">–</b><span>horas</span></div>
+          <div><b id="cd-m">–</b><span>min</span></div>
+          <div><b id="cd-s">–</b><span>seg</span></div>
+        </div>
+      </div>
+      <div class="trips" id="tripsGrid"></div>
+      <p style="color:var(--muted);margin-top:26px;font-size:.95rem">Não achou a data que queria? A agenda completa e as novidades saem primeiro no
+        <a href="https://www.instagram.com/dumastrekk/" target="_blank" rel="noopener" style="font-weight:700;color:var(--brand)">Instagram @dumastrekk</a> —
+        ou pergunte no WhatsApp qual é a próxima turma do seu destino dos sonhos.</p>
+    </div>
+  </section>
+
+  <!-- LOJA -->
+  <section id="loja" aria-labelledby="loja-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Loja DumasTrekk</p>
+        <h2 id="loja-title">Leve a turma com você para a trilha</h2>
+        <p>Produtos próprios com a logo oficial da DumasTrekk: mochila, boné, camisas e acessórios para chegar pronto à próxima aventura.</p>
+      </div>
+      <p class="shop-note"><b>Pagamento pelo Mercado Pago:</b> Pix ou cartão, sem digitar dados de cartão aqui no site. O frete é calculado depois do pedido — ou você combina a retirada com a equipe. <b>Preços de exemplo</b>, a confirmar pela DumasTrekk antes da divulgação oficial.</p>
+      <div class="products" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- RESERVAS -->
+  <section id="reservas" aria-labelledby="reservas-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Reservas online</p>
+        <h2 id="reservas-title">Reserve sua vaga e pague pelo Mercado Pago</h2>
+        <p>Escolha a saída, informe os viajantes e pague o sinal ou o valor total com Pix ou cartão no ambiente seguro do Mercado Pago.</p>
+      </div>
+      <div class="booking reveal" id="bookingBox">
+        <div class="booking-steps" id="bookingSteps" aria-label="Etapas da reserva">
+          <span data-step="1" class="active">1 · Roteiro e vagas</span>
+          <span data-step="2">2 · Seus dados</span>
+          <span data-step="3">3 · Resumo e pagamento</span>
+        </div>
+
+        <div class="booking-panel" id="bookingStep1">
+          <h3 style="margin-top:0">Qual saída você quer reservar?</h3>
+          <div class="trip-choices" id="tripChoices" role="group" aria-label="Escolher roteiro"></div>
+          <div class="booking-grid">
+            <div class="field">
+              <label>Número de viajantes</label>
+              <span class="qty" aria-label="Quantidade de viajantes">
+                <button type="button" id="travelersMinus" aria-label="Diminuir viajantes">−</button>
+                <output id="travelersOut">1</output>
+                <button type="button" id="travelersPlus" aria-label="Aumentar viajantes">+</button>
+              </span>
+              <p style="color:var(--muted);font-size:.88rem;margin:8px 0 0" id="seatsHint"></p>
+            </div>
+            <div class="summary" style="margin:0" id="step1Summary"></div>
+          </div>
+          <div class="booking-actions">
+            <button class="btn btn-accent" id="toStep2" type="button">Continuar para meus dados →</button>
+          </div>
+        </div>
+
+        <div class="booking-panel" id="bookingStep2" hidden>
+          <h3 style="margin-top:0">Dados do responsável pela reserva</h3>
+          <div class="booking-grid">
+            <div class="field"><label for="r-name">Nome completo</label><input id="r-name" type="text" autocomplete="name" placeholder="Seu nome"></div>
+            <div class="field"><label for="r-whats">WhatsApp (com DDD)</label><input id="r-whats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999"></div>
+            <div class="field"><label for="r-email">E-mail</label><input id="r-email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+            <div class="field"><label for="r-notes">Observações (opcional)</label><input id="r-notes" type="text" placeholder="Ex.: vou sozinho(a), primeira trilha…"></div>
+          </div>
+          <h4 style="margin:22px 0 4px">Como você quer pagar agora?</h4>
+          <div class="radio-cards" id="payOptions"></div>
+          <div class="form-error" id="bookingError" role="alert"></div>
+          <div class="booking-actions">
+            <button class="btn btn-outline" id="backStep1" type="button">← Voltar</button>
+            <button class="btn btn-accent" id="toStep3" type="button">Ver resumo e pagar →</button>
+          </div>
+        </div>
+
+        <div class="booking-panel" id="bookingStep3" hidden>
+          <h3 style="margin-top:0">Resumo da reserva</h3>
+          <div id="bookingSummary"></div>
+          <div id="bookingPayment"></div>
+          <div class="booking-actions">
+            <button class="btn btn-outline" id="backStep2" type="button">← Revisar dados</button>
+            <button class="btn btn-brand" id="newBooking" type="button">Fazer outra reserva</button>
+          </div>
+        </div>
+        <p style="color:var(--muted);font-size:.88rem;margin:22px 0 0">Valores por pessoa de exemplo, a confirmar pela DumasTrekk. Nenhum dado de cartão é pedido neste site: o pagamento acontece no Mercado Pago, com Pix ou cartão.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" aria-labelledby="quiz-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Quiz rápido</p>
+        <h2 id="quiz-title">Qual viagem combina com você?</h2>
+        <p>Quatro perguntas, menos de um minuto — e a gente indica o destino com a sua cara.</p>
+      </div>
+      <div class="quiz-box reveal" id="quizBox" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria" aria-labelledby="galeria-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Pelo caminho</p>
+        <h2 id="galeria-title">Um gostinho do que te espera</h2>
+        <p>Toque em uma foto para ampliar. E para ver as turmas em ação, acompanhe o
+          <a href="https://www.instagram.com/dumastrekk/" target="_blank" rel="noopener" style="font-weight:700;color:var(--brand)">@dumastrekk</a> no Instagram.</p>
+      </div>
+      <div class="gallery reveal" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como" aria-labelledby="como-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Sem complicação</p>
+        <h2 id="como-title">Como funciona viajar em grupo</h2>
+        <p>Você escolhe o destino; a DumasTrekk cuida do roteiro e da turma. É assim:</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal"><span class="num">01</span><h3>Escolha o destino</h3><p>Navegue pelos destinos e pelas próximas saídas — ou faça o quiz e descubra a viagem com a sua cara.</p></article>
+        <article class="step reveal"><span class="num">02</span><h3>Reserve e pague online</h3><p>Escolha a saída, informe os viajantes e pague o sinal ou o total com Pix ou cartão pelo Mercado Pago — ou tire dúvidas no WhatsApp oficial.</p></article>
+        <article class="step reveal"><span class="num">03</span><h3>Prepare a mochila</h3><p>Antes da saída, você recebe as orientações do roteiro: o que levar, ponto de encontro e como se preparar.</p></article>
+        <article class="step reveal"><span class="num">04</span><h3>Viva a aventura</h3><p>É só chegar e aproveitar: natureza, novas amizades e histórias para contar — com quem conhece o caminho.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + FORM -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head reveal" style="margin-bottom:30px">
+          <p class="kicker">Dúvidas frequentes</p>
+          <h2 id="faq-title">Antes de arrumar a mochila</h2>
+        </div>
+        <div id="faqList"></div>
+        <p style="color:var(--muted);margin-top:22px">Prefere e-mail? Escreva para
+          <a href="mailto:dumastrekk@gmail.com" style="font-weight:700;color:var(--brand)">dumastrekk@gmail.com</a>.</p>
+      </div>
+      <div class="form-card reveal" id="interesse">
+        <h3>Quero viajar com a DumasTrekk</h3>
+        <p>Preencha rapidinho: a gente monta sua mensagem e abre o WhatsApp oficial para você enviar. Nada fica salvo aqui no site.</p>
+        <form id="interestForm" novalidate>
+          <div class="field">
+            <label for="f-name">Seu nome</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required>
+          </div>
+          <div class="field">
+            <label for="f-dest">Destino ou roteiro</label>
+            <select id="f-dest" name="dest"></select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-date">Data preferida</label>
+              <input id="f-date" name="date" type="date">
+            </div>
+            <div class="field">
+              <label for="f-people">Nº de pessoas</label>
+              <input id="f-people" name="people" type="number" min="1" max="50" value="1" inputmode="numeric">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Mensagem (opcional)</label>
+            <textarea id="f-msg" name="msg" placeholder="Ex.: vou sozinho(a), é minha primeira trilha…"></textarea>
+          </div>
+          <div class="preview" id="msgPreview" aria-live="polite"></div>
+          <button type="submit" class="btn btn-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 1 1 8.38 4.63m8.4-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.5-8.41"/></svg>
+            Enviar pelo WhatsApp
+          </button>
+          <p class="form-note" id="formNote">Você revisa a mensagem no WhatsApp antes de enviar.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#inicio">
+          <img src="/assets/img-453b1f60d268.jpg" alt="" width="46" height="46" loading="lazy">
+          <span>DumasTrekk<small>Turismo de aventura</small></span>
+        </a>
+        <p>Um novo conceito em ecoturismo: viagens em grupo com roteiros diferenciados e autênticos, pelo Brasil e pelo mundo, há mais de 9 anos.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <h4>Navegue</h4>
+        <ul>
+          <li><a href="#destinos">Destinos</a></li>
+          <li><a href="#saidas">Próximas saídas</a></li>
+          <li><a href="#loja">Loja</a></li>
+          <li><a href="#reservas">Reservas e pagamento</a></li>
+          <li><a href="#quiz">Quiz da viagem ideal</a></li>
+          <li><a href="#como">Como funciona</a></li>
+          <li><a href="#faq">Dúvidas frequentes</a></li>
+          <li><button class="footer-config" id="adminOpen" type="button">Administração</button></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Fale com a gente</h4>
+        <ul>
+          <li><a href="https://wa.me/5521981895041" target="_blank" rel="noopener">WhatsApp: (21) 98189-5041</a></li>
+          <li><a href="mailto:dumastrekk@gmail.com">dumastrekk@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/dumastrekk/" target="_blank" rel="noopener">Instagram @dumastrekk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© <span id="year"></span> DumasTrekk — Turismo de aventura.</span>
+      <span>Logo oficial do Instagram @dumastrekk · fotos dos destinos meramente ilustrativas.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" target="_blank" rel="noopener" aria-label="Falar com a DumasTrekk no WhatsApp"
+   href="https://wa.me/5521981895041?text=Ol%C3%A1%2C%20DumasTrekk!%20Quero%20saber%20mais%20sobre%20as%20viagens%20em%20grupo.">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 1 1 8.38 4.63m8.4-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.5-8.41"/></svg>
+</a>
+
+<!-- carrinho -->
+<div class="drawer-overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <aside class="drawer">
+    <div class="drawer-head">
+      <h3 id="cartTitle">Seu carrinho</h3>
+      <button class="drawer-close" id="cartClose" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+</div>
+
+<!-- checkout / pedido -->
+<div class="overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal big-modal">
+    <button class="close-btn" id="checkoutClose" aria-label="Fechar pedido">✕</button>
+    <div class="modal-body" id="checkoutBody"></div>
+  </div>
+</div>
+
+<!-- administração -->
+<div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal big-modal" style="max-width:1020px">
+    <button class="close-btn" id="adminClose" aria-label="Fechar administração">✕</button>
+    <div class="modal-body">
+      <h3 id="adminTitle">Administração DumasTrekk</h3>
+      <p class="pay-note"><b>Área restrita:</b> faça login para cadastrar viagens, produtos e configurações. Tudo fica salvo no <b>banco de dados PostgreSQL</b> e aparece para todos os visitantes. Preços e vagas marcados como “exemplo” precisam ser confirmados antes de divulgar.</p>
+      <div class="booking-steps" id="adminTabs" role="tablist" aria-label="Seções da administração">
+        <button type="button" class="chip" data-admin-tab="viagens" aria-pressed="true">Viagens e passeios</button>
+        <button type="button" class="chip" data-admin-tab="produtos" aria-pressed="false">Produtos da loja</button>
+        <button type="button" class="chip" data-admin-tab="config" aria-pressed="false">Configurações</button>
+        <button type="button" class="chip" data-admin-tab="pedidos" aria-pressed="false">Pedidos</button>
+        <button type="button" class="chip" data-admin-tab="reservas" aria-pressed="false">Reservas</button>
+      </div>
+      <div id="adminContent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- modal destino -->
+<div class="overlay" id="destOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close-btn" id="modalClose" aria-label="Fechar detalhes do destino">✕</button>
+    <img class="hero-img" id="modalImg" src="/assets/img-453b1f60d268.jpg" alt="">
+    <div class="modal-body">
+      <h3 id="modalTitle"></h3>
+      <p class="place" id="modalPlace"></p>
+      <p id="modalDesc"></p>
+      <ul class="highlights" id="modalHighlights"></ul>
+      <div class="actions">
+        <a class="btn btn-wa" id="modalWhats" target="_blank" rel="noopener" href="#">Perguntar sobre este destino</a>
+        <button class="btn btn-outline" id="modalForm">Preencher formulário</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- lightbox galeria -->
+<div class="overlay" id="lbOverlay" role="dialog" aria-modal="true" aria-label="Foto ampliada da galeria">
+  <figure class="lightbox" style="margin:0">
+    <button class="close-btn" id="lbClose" aria-label="Fechar foto">✕</button>
+    <img id="lbImg" src="/assets/img-453b1f60d268.jpg" alt="">
+    <figcaption id="lbCap"></figcaption>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Próxima foto">›</button>
+  </figure>
+</div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
