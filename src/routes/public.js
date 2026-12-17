@@ -392,5 +392,138 @@ router.post('/reservations', rateLimit({ max: 20 }), async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+const WEATHER_DESTS = {
+  rio: { label: 'Rio de Janeiro', lat: -22.9068, lon: -43.1729 },
+  lencois: { label: 'Lençóis', lat: -2.5964, lon: -42.8261 },
+  chapada: { label: 'Chapada', lat: -12.5621, lon: -41.3894 },
+  atacama: { label: 'Atacama', lat: -22.9087, lon: -68.1997 },
+};
+const FX_TTL_MS = 5 * 60 * 1000;
+const WEATHER_TTL_MS = 10 * 60 * 1000;
+let fxCache = { data: null, expiresAt: 0 };
+const weatherCache = new Map();
+
+async function fetchFxRates() {
+  const now = Date.now();
+  if (fxCache.data && now < fxCache.expiresAt) return fxCache.data;
+
+  try {
+    const res = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,GBP-BRL,ARS-BRL', {
+      signal: AbortSignal.timeout(5000),
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) throw new Error(`AwesomeAPI HTTP ${res.status}`);
+    const json = await res.json();
+    const pairs = [
+      ['USDBRL', 'USD', 'USD/BRL'],
+      ['EURBRL', 'EUR', 'EUR/BRL'],
+      ['GBPBRL', 'GBP', 'GBP/BRL'],
+      ['ARSBRL', 'ARS', 'ARS/BRL'],
+    ];
+    const rates = pairs
+      .map(([key, code, pair]) => {
+        const item = json[key];
+        if (!item) return null;
+        const bid = Number(item.bid);
+        const pctChange = Number(item.pctChange);
+        if (!Number.isFinite(bid)) return null;
+        return { code, pair, bid, pctChange: Number.isFinite(pctChange) ? pctChange : 0 };
+      })
+      .filter(Boolean);
+    if (rates.length) {
+      fxCache = { data: rates, expiresAt: now + FX_TTL_MS };
+      return rates;
+    }
+  } catch (err) {
+    console.warn('[utilities] AwesomeAPI falhou:', err.message);
+  }
+
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/BRL', {
+      signal: AbortSignal.timeout(5000),
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) throw new Error(`open.er-api HTTP ${res.status}`);
+    const json = await res.json();
+    const r = json && json.rates;
+    if (r) {
+      const rates = ['USD', 'EUR', 'GBP', 'ARS']
+        .filter((c) => Number.isFinite(Number(r[c])) && Number(r[c]) > 0)
+        .map((c) => ({ code: c, pair: `${c}/BRL`, bid: 1 / Number(r[c]), pctChange: 0 }));
+      if (rates.length) {
+        fxCache = { data: rates, expiresAt: now + FX_TTL_MS };
+        return rates;
+      }
+    }
+  } catch (err) {
+    console.warn('[utilities] fallback câmbio falhou:', err.message);
+  }
+
+  return fxCache.data || [];
+}
+
+async function fetchWeather(lat, lon, label) {
+  const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+  const now = Date.now();
+  const cached = weatherCache.get(key);
+  if (cached && now < cached.expiresAt) return { ...cached.data, label };
+
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,weather_code,is_day&timezone=auto`;
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(5000),
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) throw new Error(`Open-Meteo HTTP ${res.status}`);
+    const json = await res.json();
+    const cur = json && json.current;
+    if (cur && Number.isFinite(Number(cur.temperature_2m))) {
+      const data = {
+        temp: Math.round(Number(cur.temperature_2m)),
+        code: Number.isFinite(Number(cur.weather_code)) ? Number(cur.weather_code) : 0,
+        isDay: cur.is_day !== 0,
+      };
+      weatherCache.set(key, { data, expiresAt: now + WEATHER_TTL_MS });
+      return { ...data, label };
+    }
+  } catch (err) {
+    console.warn('[utilities] Open-Meteo falhou:', err.message);
+  }
+
+  return cached ? { ...cached.data, label } : null;
+}
+
+router.get('/utilities', rateLimit('utilities', 60, 60 * 1000), async (req, res, next) => {
+  try {
+    const destKey = typeof req.query.dest === 'string' ? req.query.dest.trim().toLowerCase() : '';
+    const preset = WEATHER_DESTS[destKey];
+    let lat = preset ? preset.lat : WEATHER_DESTS.rio.lat;
+    let lon = preset ? preset.lon : WEATHER_DESTS.rio.lon;
+    let label = preset ? preset.label : WEATHER_DESTS.rio.label;
+
+    if (!preset && req.query.lat !== undefined && req.query.lon !== undefined) {
+      const qLat = Number(req.query.lat);
+      const qLon = Number(req.query.lon);
+      if (Number.isFinite(qLat) && Number.isFinite(qLon) && qLat >= -90 && qLat <= 90 && qLon >= -180 && qLon <= 180) {
+        lat = qLat;
+        lon = qLon;
+        label = 'Sua região';
+      }
+    }
+
+    const [rates, weather] = await Promise.all([
+      fetchFxRates(),
+      fetchWeather(lat, lon, label),
+    ]);
+
+    res.setHeader('Cache-Control', 'public, max-age=60');
+    res.json({
+      updatedAt: new Date().toISOString(),
+      rates,
+      weather,
+    });
+  } catch (err) { next(err); }
+});
+
 router.expirePendingHolds = expirePendingHolds;
 module.exports = router;

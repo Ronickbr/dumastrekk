@@ -14,6 +14,68 @@
 </head>
 <body>
 
+<!-- BARRA DE UTILIDADES -->
+<div class="utility-bar" id="utilityBar" role="region" aria-label="Câmbio, relógio mundial, clima e status para viajantes">
+  <div class="utility-inner">
+    <div class="utility-track" id="utilityTrack">
+      <div class="utility-set" id="utilitySet">
+        <div class="util-group util-fx" aria-label="Câmbio em tempo real">
+          <span class="util-label" title="Cotações comerciais em tempo real">Câmbio</span>
+          <div class="util-items js-fx-list">
+            <span class="util-item util-loading">USD –</span>
+            <span class="util-item util-loading">EUR –</span>
+            <span class="util-item util-loading">GBP –</span>
+            <span class="util-item util-loading">ARS –</span>
+          </div>
+        </div>
+
+        <span class="util-sep" aria-hidden="true"></span>
+
+        <div class="util-group util-clocks" aria-label="Relógio mundial">
+          <span class="util-label" title="Horário local nas principais cidades">Fuso</span>
+          <div class="util-items js-clock-list">
+            <span class="util-item" data-tz="America/Sao_Paulo" data-city="SP"><b>SP</b> <time>--:--</time></span>
+            <span class="util-item" data-tz="America/New_York" data-city="NYC"><b>NYC</b> <time>--:--</time></span>
+            <span class="util-item" data-tz="Europe/Lisbon" data-city="LIS"><b>LIS</b> <time>--:--</time></span>
+            <span class="util-item" data-tz="Europe/Paris" data-city="PAR"><b>PAR</b> <time>--:--</time></span>
+            <span class="util-item" data-tz="Asia/Tokyo" data-city="TYO"><b>TYO</b> <time>--:--</time></span>
+          </div>
+        </div>
+
+        <span class="util-sep" aria-hidden="true"></span>
+
+        <button type="button" class="util-group util-weather js-weather-btn" aria-label="Clima no destino (clique para alternar destino)" title="Clique para alternar entre destinos">
+          <span class="util-weather-icon js-weather-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="util-weather-city js-weather-city">Rio de Janeiro</span>
+          <strong class="util-weather-temp js-weather-temp">--°C</strong>
+        </button>
+
+        <span class="util-sep" aria-hidden="true"></span>
+
+        <div class="util-group util-status">
+          <span class="util-badge js-season-badge">Alta temporada</span>
+          <button type="button" class="util-tip-btn js-tip-btn" aria-expanded="false" aria-controls="utilTipPopover">Dicas de câmbio / Fuso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POPOVER DICAS DE VIAGEM -->
+<div class="util-popover" id="utilTipPopover" role="dialog" aria-label="Dicas rápidas de câmbio e fuso horário" hidden>
+  <div class="util-popover-head">
+    <strong>Guia rápido do viajante</strong>
+    <button type="button" class="util-popover-close" id="utilTipClose" aria-label="Fechar dicas">✕</button>
+  </div>
+  <ul class="util-popover-list">
+    <li><b>Câmbio:</b> Os valores exibidos são comerciais em tempo real. Para viagens internacionais, considere IOF e spread de conta global ou cartão.</li>
+    <li><b>Fuso horário:</b> Compare o horário do Brasil (SP/BSB) com Nova York, Lisboa, Paris e Tóquio antes de agendar voos e passeios.</li>
+    <li><b>Clima nos destinos:</b> Toque no clima da barra para alternar entre Rio de Janeiro, Lençóis, Chapada e Atacama.</li>
+  </ul>
+</div>
+
 <header>
   <div class="wrap nav">
     <a class="brand" href="#inicio" aria-label="DumasTrekk — início">
@@ -405,5 +467,6 @@
 </div>
 
 <script src="/app.js?v=2" defer></script>
+<script src="/utilities-bar.js" defer></script>
 </body>
 </html>
