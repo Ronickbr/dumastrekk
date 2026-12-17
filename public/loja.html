@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Loja DumasTrekk — produtos próprios com a logo oficial da DumasTrekk: mochila, boné, camisas e acessórios para sua próxima trilha.">
+<link rel="icon" href="/assets/img-453b1f60d268.jpg">
+<title>Loja DumasTrekk — Produtos oficiais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="DumasTrekk — início">
+      <img src="/assets/img-453b1f60d268.jpg" alt="Logo da DumasTrekk: bússola com montanhas ao pôr do sol" width="46" height="46">
+      <span>DumasTrekk<small>Turismo de aventura</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+      <a href="/#destinos">Destinos</a>
+      <a href="/#saidas">Próximas saídas</a>
+      <a href="/loja.html" aria-current="page">Loja</a>
+      <a href="/#quiz">Quiz</a>
+      <a href="/#galeria">Galeria</a>
+      <a href="/#faq">Dúvidas</a>
+      <button class="cart-btn" id="cartOpen" aria-label="Abrir carrinho da loja">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Carrinho <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a class="btn btn-wa" style="padding:11px 20px;min-height:44px" target="_blank" rel="noopener"
+         href="https://wa.me/5521981895041?text=Ol%C3%A1%2C%20DumasTrekk!%20Quero%20saber%20mais%20sobre%20os%20produtos%20da%20loja.">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- LOJA -->
+  <section id="loja" aria-labelledby="loja-title" style="padding-top:48px">
+    <div class="wrap">
+      <p style="margin:0 0 18px"><a href="/" class="btn btn-outline" style="padding:10px 16px;min-height:42px">← Voltar para a página principal</a></p>
+      <div class="sec-head reveal in">
+        <p class="kicker">Loja DumasTrekk</p>
+        <h1 id="loja-title" style="font-size:clamp(2rem,4.8vw,3.3rem);margin:0 0 12px">Leve a turma com você para a trilha</h1>
+        <p>Produtos próprios com a logo oficial da DumasTrekk: mochila, boné, camisas e acessórios para chegar pronto à próxima aventura.</p>
+      </div>
+      <p class="shop-note"><b>Pagamento pelo Mercado Pago:</b> Pix ou cartão, sem digitar dados de cartão aqui no site. O frete é calculado depois do pedido — ou você combina a retirada com a equipe. <b>Preços de exemplo</b>, a confirmar pela DumasTrekk antes da divulgação oficial.</p>
+      <div class="products" id="productsGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/">
+          <img src="/assets/img-453b1f60d268.jpg" alt="" width="46" height="46" loading="lazy">
+          <span>DumasTrekk<small>Turismo de aventura</small></span>
+        </a>
+        <p>Um novo conceito em ecoturismo: viagens em grupo com roteiros diferenciados e autênticos, pelo Brasil e pelo mundo, há mais de 9 anos.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <h4>Navegue</h4>
+        <ul>
+          <li><a href="/#destinos">Destinos</a></li>
+          <li><a href="/#saidas">Próximas saídas</a></li>
+          <li><a href="/loja.html">Loja</a></li>
+          <li><a href="/#quiz">Quiz da viagem ideal</a></li>
+          <li><a href="/#como">Como funciona</a></li>
+          <li><a href="/#faq">Dúvidas frequentes</a></li>
+          <li><button class="footer-config" id="adminOpen" type="button">Administração</button></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Fale com a gente</h4>
+        <ul>
+          <li><a href="https://wa.me/5521981895041" target="_blank" rel="noopener">WhatsApp: (21) 98189-5041</a></li>
+          <li><a href="mailto:dumastrekk@gmail.com">dumastrekk@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/dumastrekk/" target="_blank" rel="noopener">Instagram @dumastrekk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© <span id="year"></span> DumasTrekk — Turismo de aventura.</span>
+      <span>Logo oficial do Instagram @dumastrekk · fotos dos destinos meramente ilustrativas.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" target="_blank" rel="noopener" aria-label="Falar com a DumasTrekk no WhatsApp"
+   href="https://wa.me/5521981895041?text=Ol%C3%A1%2C%20DumasTrekk!%20Quero%20saber%20mais%20sobre%20os%20produtos%20da%20loja.">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 1 1 8.38 4.63m8.4-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.5-8.41"/></svg>
+</a>
+
+<!-- carrinho -->
+<div class="drawer-overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <aside class="drawer">
+    <div class="drawer-head">
+      <h3 id="cartTitle">Seu carrinho</h3>
+      <button class="drawer-close" id="cartClose" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+</div>
+
+<!-- checkout / pedido -->
+<div class="overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal big-modal">
+    <button class="close-btn" id="checkoutClose" aria-label="Fechar pedido">✕</button>
+    <div class="modal-body" id="checkoutBody"></div>
+  </div>
+</div>
+
+<!-- administração -->
+<div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal big-modal" id="adminModal" style="max-width:1020px">
+    <button class="close-btn" id="adminClose" aria-label="Fechar administração">✕</button>
+    <div class="modal-body">
+      <h3 id="adminTitle">Administração DumasTrekk</h3>
+      <p class="pay-note" id="adminNote"><b>Painel administrativo:</b> gerencie viagens, produtos, pedidos, reservas e configurações do site em tempo real.</p>
+      <div class="booking-steps" id="adminTabs" role="tablist" aria-label="Seções da administração">
+        <button type="button" class="chip" data-admin-tab="viagens" aria-pressed="true">Viagens e passeios</button>
+        <button type="button" class="chip" data-admin-tab="produtos" aria-pressed="false">Produtos da loja</button>
+        <button type="button" class="chip" data-admin-tab="config" aria-pressed="false">Configurações</button>
+        <button type="button" class="chip" data-admin-tab="pedidos" aria-pressed="false">Pedidos</button>
+        <button type="button" class="chip" data-admin-tab="reservas" aria-pressed="false">Reservas</button>
+      </div>
+      <div id="adminContent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/app.js?v=2" defer></script>
+</body>
+</html>

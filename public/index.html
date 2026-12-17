@@ -24,8 +24,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
       <a href="#destinos">Destinos</a>
       <a href="#saidas">Próximas saídas</a>
-      <a href="#loja">Loja</a>
-      <a href="#reservas">Reservas</a>
+      <a href="/loja.html">Loja</a>
       <a href="#quiz">Quiz</a>
       <a href="#galeria">Galeria</a>
       <a href="#faq">Dúvidas</a>
@@ -48,8 +47,8 @@
       <h1>Um novo conceito em <em>ecoturismo</em></h1>
       <p class="lead">Viagens em grupo com roteiros diferenciados e autênticos — das cachoeiras do Brasil aos desertos e montanhas do mundo. Você só precisa chegar: a trilha, a turma e a história a gente constrói junto.</p>
       <div class="hero-ctas">
-        <a class="btn btn-accent" href="#reservas">Reservar e pagar online</a>
-        <a class="btn btn-ghost" href="#loja">Loja DumasTrekk</a>
+        <a class="btn btn-accent" href="#saidas">Reservar e pagar online</a>
+        <a class="btn btn-ghost" href="/loja.html">Loja DumasTrekk</a>
         <a class="btn btn-ghost" href="#quiz">Descobrir minha viagem →</a>
       </div>
       <div class="hero-stats" aria-label="Números da DumasTrekk">
@@ -132,85 +131,6 @@
       <p style="color:var(--muted);margin-top:26px;font-size:.95rem">Não achou a data que queria? A agenda completa e as novidades saem primeiro no
         <a href="https://www.instagram.com/dumastrekk/" target="_blank" rel="noopener" style="font-weight:700;color:var(--brand)">Instagram @dumastrekk</a> —
         ou pergunte no WhatsApp qual é a próxima turma do seu destino dos sonhos.</p>
-    </div>
-  </section>
-
-  <!-- LOJA -->
-  <section id="loja" aria-labelledby="loja-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">Loja DumasTrekk</p>
-        <h2 id="loja-title">Leve a turma com você para a trilha</h2>
-        <p>Produtos próprios com a logo oficial da DumasTrekk: mochila, boné, camisas e acessórios para chegar pronto à próxima aventura.</p>
-      </div>
-      <p class="shop-note"><b>Pagamento pelo Mercado Pago:</b> Pix ou cartão, sem digitar dados de cartão aqui no site. O frete é calculado depois do pedido — ou você combina a retirada com a equipe. <b>Preços de exemplo</b>, a confirmar pela DumasTrekk antes da divulgação oficial.</p>
-      <div class="products" id="productsGrid"></div>
-    </div>
-  </section>
-
-  <!-- RESERVAS -->
-  <section id="reservas" aria-labelledby="reservas-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">Reservas online</p>
-        <h2 id="reservas-title">Reserve sua vaga e pague pelo Mercado Pago</h2>
-        <p>Escolha a saída, informe os viajantes e pague o sinal ou o valor total com Pix ou cartão no ambiente seguro do Mercado Pago.</p>
-      </div>
-      <div class="booking reveal" id="bookingBox">
-        <div class="booking-steps" id="bookingSteps" aria-label="Etapas da reserva">
-          <span data-step="1" class="active">1 · Roteiro e vagas</span>
-          <span data-step="2">2 · Seus dados</span>
-          <span data-step="3">3 · Resumo e pagamento</span>
-        </div>
-
-        <div class="booking-panel" id="bookingStep1">
-          <h3 style="margin-top:0">Qual saída você quer reservar?</h3>
-          <div class="trip-choices" id="tripChoices" role="group" aria-label="Escolher roteiro"></div>
-          <div class="booking-grid">
-            <div class="field">
-              <label>Número de viajantes</label>
-              <span class="qty" aria-label="Quantidade de viajantes">
-                <button type="button" id="travelersMinus" aria-label="Diminuir viajantes">−</button>
-                <output id="travelersOut">1</output>
-                <button type="button" id="travelersPlus" aria-label="Aumentar viajantes">+</button>
-              </span>
-              <p style="color:var(--muted);font-size:.88rem;margin:8px 0 0" id="seatsHint"></p>
-            </div>
-            <div class="summary" style="margin:0" id="step1Summary"></div>
-          </div>
-          <div class="booking-actions">
-            <button class="btn btn-accent" id="toStep2" type="button">Continuar para meus dados →</button>
-          </div>
-        </div>
-
-        <div class="booking-panel" id="bookingStep2" hidden>
-          <h3 style="margin-top:0">Dados do responsável pela reserva</h3>
-          <div class="booking-grid">
-            <div class="field"><label for="r-name">Nome completo</label><input id="r-name" type="text" autocomplete="name" placeholder="Seu nome"></div>
-            <div class="field"><label for="r-whats">WhatsApp (com DDD)</label><input id="r-whats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999"></div>
-            <div class="field"><label for="r-email">E-mail</label><input id="r-email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
-            <div class="field"><label for="r-notes">Observações (opcional)</label><input id="r-notes" type="text" placeholder="Ex.: vou sozinho(a), primeira trilha…"></div>
-          </div>
-          <h4 style="margin:22px 0 4px">Como você quer pagar agora?</h4>
-          <div class="radio-cards" id="payOptions"></div>
-          <div class="form-error" id="bookingError" role="alert"></div>
-          <div class="booking-actions">
-            <button class="btn btn-outline" id="backStep1" type="button">← Voltar</button>
-            <button class="btn btn-accent" id="toStep3" type="button">Ver resumo e pagar →</button>
-          </div>
-        </div>
-
-        <div class="booking-panel" id="bookingStep3" hidden>
-          <h3 style="margin-top:0">Resumo da reserva</h3>
-          <div id="bookingSummary"></div>
-          <div id="bookingPayment"></div>
-          <div class="booking-actions">
-            <button class="btn btn-outline" id="backStep2" type="button">← Revisar dados</button>
-            <button class="btn btn-brand" id="newBooking" type="button">Fazer outra reserva</button>
-          </div>
-        </div>
-        <p style="color:var(--muted);font-size:.88rem;margin:22px 0 0">Valores por pessoa de exemplo, a confirmar pela DumasTrekk. Nenhum dado de cartão é pedido neste site: o pagamento acontece no Mercado Pago, com Pix ou cartão.</p>
-      </div>
     </div>
   </section>
 
@@ -321,8 +241,7 @@
         <ul>
           <li><a href="#destinos">Destinos</a></li>
           <li><a href="#saidas">Próximas saídas</a></li>
-          <li><a href="#loja">Loja</a></li>
-          <li><a href="#reservas">Reservas e pagamento</a></li>
+          <li><a href="/loja.html">Loja</a></li>
           <li><a href="#quiz">Quiz da viagem ideal</a></li>
           <li><a href="#como">Como funciona</a></li>
           <li><a href="#faq">Dúvidas frequentes</a></li>
@@ -367,6 +286,71 @@
   <div class="modal big-modal">
     <button class="close-btn" id="checkoutClose" aria-label="Fechar pedido">✕</button>
     <div class="modal-body" id="checkoutBody"></div>
+  </div>
+</div>
+
+<!-- reserva / pagamento -->
+<div class="overlay" id="bookingOverlay" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+  <div class="modal big-modal">
+    <button class="close-btn" id="bookingClose" aria-label="Fechar reserva">✕</button>
+    <div class="modal-body">
+      <h3 id="bookingModalTitle" style="margin-top:0">Reserve sua vaga e pague pelo Mercado Pago</h3>
+      <div id="bookingBox">
+        <div class="booking-steps" id="bookingSteps" aria-label="Etapas da reserva">
+          <span data-step="1" class="active">1 · Roteiro e vagas</span>
+          <span data-step="2">2 · Seus dados</span>
+          <span data-step="3">3 · Resumo e pagamento</span>
+        </div>
+
+        <div class="booking-panel" id="bookingStep1">
+          <h4 style="margin-top:0">Qual saída você quer reservar?</h4>
+          <div class="trip-choices" id="tripChoices" role="group" aria-label="Escolher roteiro"></div>
+          <div class="booking-grid">
+            <div class="field">
+              <label>Número de viajantes</label>
+              <span class="qty" aria-label="Quantidade de viajantes">
+                <button type="button" id="travelersMinus" aria-label="Diminuir viajantes">−</button>
+                <output id="travelersOut">1</output>
+                <button type="button" id="travelersPlus" aria-label="Aumentar viajantes">+</button>
+              </span>
+              <p style="color:var(--muted);font-size:.88rem;margin:8px 0 0" id="seatsHint"></p>
+            </div>
+            <div class="summary" style="margin:0" id="step1Summary"></div>
+          </div>
+          <div class="booking-actions">
+            <button class="btn btn-accent" id="toStep2" type="button">Continuar para meus dados →</button>
+          </div>
+        </div>
+
+        <div class="booking-panel" id="bookingStep2" hidden>
+          <h4 style="margin-top:0">Dados do responsável pela reserva</h4>
+          <div class="booking-grid">
+            <div class="field"><label for="r-name">Nome completo</label><input id="r-name" type="text" autocomplete="name" placeholder="Seu nome"></div>
+            <div class="field"><label for="r-whats">WhatsApp (com DDD)</label><input id="r-whats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999"></div>
+            <div class="field"><label for="r-email">E-mail</label><input id="r-email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+            <div class="field"><label for="r-notes">Observações (opcional)</label><input id="r-notes" type="text" placeholder="Ex.: vou sozinho(a), primeira trilha…"></div>
+          </div>
+          <h4 style="margin:22px 0 4px">Como você quer pagar agora?</h4>
+          <div class="radio-cards" id="payOptions"></div>
+          <div class="form-error" id="bookingError" role="alert"></div>
+          <div class="booking-actions">
+            <button class="btn btn-outline" id="backStep1" type="button">← Voltar</button>
+            <button class="btn btn-accent" id="toStep3" type="button">Ver resumo e pagar →</button>
+          </div>
+        </div>
+
+        <div class="booking-panel" id="bookingStep3" hidden>
+          <h4 style="margin-top:0">Resumo da reserva</h4>
+          <div id="bookingSummary"></div>
+          <div id="bookingPayment"></div>
+          <div class="booking-actions">
+            <button class="btn btn-outline" id="backStep2" type="button">← Revisar dados</button>
+            <button class="btn btn-brand" id="newBooking" type="button">Fazer outra reserva</button>
+          </div>
+        </div>
+        <p style="color:var(--muted);font-size:.88rem;margin:22px 0 0">Valores por pessoa de exemplo, a confirmar pela DumasTrekk. Nenhum dado de cartão é pedido neste site: o pagamento acontece no Mercado Pago, com Pix ou cartão.</p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -420,6 +404,6 @@
   </figure>
 </div>
 
-<script src="/app.js" defer></script>
+<script src="/app.js?v=2" defer></script>
 </body>
 </html>

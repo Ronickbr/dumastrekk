@@ -100,7 +100,7 @@ var SAIDAS = [
 
 var FAQ = [
  {q:"Como faço para reservar minha vaga?",
-  a:"Aqui no site, na seção Reservas: escolha a saída, o número de viajantes, preencha seus dados e pague o sinal ou o valor total pelo Mercado Pago. Você recebe um código de reserva e pode enviar os detalhes para o WhatsApp oficial (21) 98189-5041. Se preferir, também pode reservar conversando com a equipe por lá."},
+  a:"Aqui no site, na seção Próximas saídas (Agenda aberta): clique em \"Reservar e pagar\" na saída desejada, escolha o número de viajantes, preencha seus dados e pague o sinal ou o valor total pelo Mercado Pago. Você recebe um código de reserva e pode enviar os detalhes para o WhatsApp oficial (21) 98189-5041. Se preferir, também pode reservar conversando com a equipe por lá."},
  {q:"Quais formas de pagamento vocês aceitam?",
   a:"Pix e cartão de crédito pelo Mercado Pago, tanto nas reservas quanto na loja. Nenhum dado de cartão é digitado aqui no site: o pagamento acontece no ambiente seguro do Mercado Pago, e a confirmação é feita pela equipe após o pagamento."},
  {q:"Como compro os produtos da loja?",
@@ -118,9 +118,12 @@ var FAQ = [
 ];
 
 /* ---------------- marquee ---------------- */
-var nomes = DESTINOS.map(function(d){return d.nome;});
-var seq = nomes.map(function(n){return "<span>"+esc(n)+" <i>✦</i></span>";}).join("");
-document.getElementById("marqueeTrack").innerHTML = seq + seq;
+var marqueeTrack = document.getElementById("marqueeTrack");
+if(marqueeTrack){
+  var nomes = DESTINOS.map(function(d){return d.nome;});
+  var seq = nomes.map(function(n){return "<span>"+esc(n)+" <i>✦</i></span>";}).join("");
+  marqueeTrack.innerHTML = seq + seq;
+}
 
 /* ---------------- menu mobile ---------------- */
 var menuBtn = document.getElementById("menuBtn"), navLinks = document.getElementById("navLinks");
@@ -146,17 +149,20 @@ function animateCount(el){
   }
   requestAnimationFrame(step);
 }
-var counted = false;
-var statObs = new IntersectionObserver(function(entries){
-  entries.forEach(function(en){
-    if(en.isIntersecting && !counted){
-      counted = true;
-      document.querySelectorAll("[data-count]").forEach(animateCount);
-      statObs.disconnect();
-    }
-  });
-},{threshold:.3});
-statObs.observe(document.querySelector(".hero-stats"));
+var heroStats = document.querySelector(".hero-stats");
+if(heroStats){
+  var counted = false;
+  var statObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting && !counted){
+        counted = true;
+        document.querySelectorAll("[data-count]").forEach(animateCount);
+        statObs.disconnect();
+      }
+    });
+  },{threshold:.3});
+  statObs.observe(heroStats);
+}
 
 /* ---------------- reveal ---------------- */
 var revObs = new IntersectionObserver(function(entries){
@@ -170,6 +176,7 @@ var activeFilter = "todos", query = "";
 var CAT_LABEL = {brasil:"Brasil",internacional:"Internacional",montanha:"Montanha",aguas:"Águas e cachoeiras",praia:"Praia"};
 
 function renderDestinos(){
+  if(!grid || !countEl) return;
   var list = DESTINOS.filter(function(d){
     var okFilter = activeFilter==="todos" || d.cats.indexOf(activeFilter)>-1;
     var okQuery = !query || norm(d.nome+" "+d.local).indexOf(norm(query))>-1;
@@ -188,22 +195,25 @@ function renderDestinos(){
       + '<p>'+esc(d.desc.split(". ")[0].replace(/\.$/,""))+'.</p><span class="more">Ver detalhes →</span></span></button>';
   }).join("");
 }
-renderDestinos();
-
-document.querySelectorAll(".filters .chip").forEach(function(chip){
-  chip.addEventListener("click", function(){
-    document.querySelectorAll(".filters .chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
-    chip.setAttribute("aria-pressed","true");
-    activeFilter = chip.getAttribute("data-filter");
-    renderDestinos();
+if(grid){
+  renderDestinos();
+  document.querySelectorAll(".filters .chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      document.querySelectorAll(".filters .chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      activeFilter = chip.getAttribute("data-filter");
+      renderDestinos();
+    });
   });
-});
-document.getElementById("searchInput").addEventListener("input", function(e){
-  query = e.target.value.trim(); renderDestinos();
-});
+  var searchInput = document.getElementById("searchInput");
+  if(searchInput) searchInput.addEventListener("input", function(e){
+    query = e.target.value.trim(); renderDestinos();
+  });
+}
 
 var overlay = document.getElementById("destOverlay"), lastFocus = null, modalDest = null;
 function openModal(d){
+  if(!overlay) return;
   modalDest = d; lastFocus = document.activeElement;
   document.getElementById("modalImg").src = d.img;
   document.getElementById("modalImg").alt = d.alt;
@@ -217,46 +227,55 @@ function openModal(d){
   document.getElementById("modalClose").focus();
 }
 function closeModal(){
+  if(!overlay) return;
   overlay.classList.remove("open");
   document.body.style.overflow = "";
   if(lastFocus) lastFocus.focus();
 }
-grid.addEventListener("click", function(e){
-  var card = e.target.closest(".card"); if(!card) return;
-  var d = DESTINOS.filter(function(x){return x.id===card.getAttribute("data-id");})[0];
-  if(d) openModal(d);
-});
-document.getElementById("modalClose").addEventListener("click", closeModal);
-overlay.addEventListener("click", function(e){ if(e.target===overlay) closeModal(); });
-document.getElementById("modalForm").addEventListener("click", function(){
-  if(modalDest) document.getElementById("f-dest").value = modalDest.nome;
-  closeModal(); updatePreview();
-  document.getElementById("interesse").scrollIntoView({behavior:"smooth",block:"center"});
-});
+if(grid && overlay){
+  grid.addEventListener("click", function(e){
+    var card = e.target.closest(".card"); if(!card) return;
+    var d = DESTINOS.filter(function(x){return x.id===card.getAttribute("data-id");})[0];
+    if(d) openModal(d);
+  });
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function(e){ if(e.target===overlay) closeModal(); });
+  document.getElementById("modalForm").addEventListener("click", function(){
+    if(modalDest && document.getElementById("f-dest")) document.getElementById("f-dest").value = modalDest.nome;
+    closeModal(); updatePreview();
+    var inter = document.getElementById("interesse");
+    if(inter) inter.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
 
 /* ---------------- próximas saídas ---------------- */
-document.getElementById("tripsGrid").innerHTML = SAIDAS.map(function(s){
-  var msg = "Olá, DumasTrekk! Quero reservar minha vaga no roteiro \""+s.nome+"\" ("+s.quando+"). Pode me passar os detalhes?";
-  return '<article class="trip reveal in"><div class="thumb"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy">'
-    + '<div class="date-badge"><b>'+s.dia+'</b><span>'+s.mes+'</span></div></div>'
-    + '<div class="trip-body"><h3>'+esc(s.nome)+'</h3><p class="when">📅 '+esc(s.quando)+'</p><p>'+esc(s.desc)+'</p>'
-    + '<div class="trip-foot"><a class="btn btn-wa" style="padding:12px 22px" target="_blank" rel="noopener" href="'+waLink(msg)+'">Reservar pelo WhatsApp</a>'
-    + (s.badge ? '<span class="badge-warn">🔥 '+esc(s.badge)+'</span>' : '')
-    + '</div></div></article>';
-}).join("");
+var staticTripsGrid = document.getElementById("tripsGrid");
+if(staticTripsGrid){
+  staticTripsGrid.innerHTML = SAIDAS.map(function(s){
+    var msg = "Olá, DumasTrekk! Quero reservar minha vaga no roteiro \""+s.nome+"\" ("+s.quando+"). Pode me passar os detalhes?";
+    return '<article class="trip reveal in"><div class="thumb"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy">'
+      + '<div class="date-badge"><b>'+s.dia+'</b><span>'+s.mes+'</span></div></div>'
+      + '<div class="trip-body"><h3>'+esc(s.nome)+'</h3><p class="when">📅 '+esc(s.quando)+'</p><p>'+esc(s.desc)+'</p>'
+      + '<div class="trip-foot"><a class="btn btn-wa" style="padding:12px 22px" target="_blank" rel="noopener" href="'+waLink(msg)+'">Reservar pelo WhatsApp</a>'
+      + (s.badge ? '<span class="badge-warn">🔥 '+esc(s.badge)+'</span>' : '')
+      + '</div></div></article>';
+  }).join("");
+}
 
 /* contagem regressiva — próxima saída: 26/12/2026 */
 var targetDate = new Date("2026-12-26T08:00:00-03:00").getTime();
 function tickClock(){
+  var dEl = document.getElementById("cd-d");
+  if(!dEl) return;
   var diff = targetDate - Date.now();
   if(diff < 0) diff = 0;
   var d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
-  document.getElementById("cd-d").textContent = d;
+  dEl.textContent = d;
   document.getElementById("cd-h").textContent = String(h).padStart(2,"0");
   document.getElementById("cd-m").textContent = String(m).padStart(2,"0");
   document.getElementById("cd-s").textContent = String(s).padStart(2,"0");
 }
-tickClock(); setInterval(tickClock, 1000);
+if(document.getElementById("cd-d")){ tickClock(); setInterval(tickClock, 1000); }
 
 /* ---------------- quiz ---------------- */
 var QUIZ = [
@@ -299,6 +318,7 @@ var RESULT = {
 };
 var quizBox = document.getElementById("quizBox"), quizStep = 0, quizScore = {};
 function renderQuiz(){
+  if(!quizBox) return;
   if(quizStep >= QUIZ.length){ renderResult(); return; }
   var item = QUIZ[quizStep];
   quizBox.innerHTML =
@@ -317,6 +337,7 @@ function renderQuiz(){
   });
 }
 function renderResult(){
+  if(!quizBox) return;
   var best = Object.keys(quizScore).sort(function(a,b){return quizScore[b]-quizScore[a];})[0] || "aguas";
   var r = RESULT[best];
   var d = DESTINOS.filter(function(x){return x.id===r.dest;})[0];
@@ -346,66 +367,70 @@ var GALERIA = [
  {img:"/assets/img-02d518b2d4ef.webp",cap:"Chapada Diamantina · BA",cls:"",alt:"Cachoeira na Chapada Diamantina"}
 ];
 var gallery = document.getElementById("gallery");
-gallery.innerHTML = GALERIA.map(function(g,i){
-  return '<button class="'+g.cls+'" data-i="'+i+'" aria-label="Ampliar foto: '+esc(g.cap)+'">'
-    + '<img src="'+g.img+'" alt="'+esc(g.alt)+'" loading="lazy"><span class="cap">'+esc(g.cap)+'</span></button>';
-}).join("");
-
 var lb = document.getElementById("lbOverlay"), lbIndex = 0;
 function showLb(i){
+  if(!lb) return;
   lbIndex = (i + GALERIA.length) % GALERIA.length;
   document.getElementById("lbImg").src = GALERIA[lbIndex].img;
   document.getElementById("lbImg").alt = GALERIA[lbIndex].alt;
   document.getElementById("lbCap").textContent = GALERIA[lbIndex].cap + "  ·  " + (lbIndex+1) + "/" + GALERIA.length;
 }
-function openLb(i){ lastFocus = document.activeElement; showLb(i); lb.classList.add("open"); document.body.style.overflow="hidden"; document.getElementById("lbClose").focus(); }
-function closeLb(){ lb.classList.remove("open"); document.body.style.overflow=""; if(lastFocus) lastFocus.focus(); }
-gallery.addEventListener("click", function(e){
-  var b = e.target.closest("button"); if(b) openLb(parseInt(b.getAttribute("data-i"),10));
-});
-document.getElementById("lbClose").addEventListener("click", closeLb);
-document.getElementById("lbPrev").addEventListener("click", function(){ showLb(lbIndex-1); });
-document.getElementById("lbNext").addEventListener("click", function(){ showLb(lbIndex+1); });
-lb.addEventListener("click", function(e){ if(e.target===lb) closeLb(); });
+function openLb(i){ if(!lb) return; lastFocus = document.activeElement; showLb(i); lb.classList.add("open"); document.body.style.overflow="hidden"; document.getElementById("lbClose").focus(); }
+function closeLb(){ if(!lb) return; lb.classList.remove("open"); document.body.style.overflow=""; if(lastFocus) lastFocus.focus(); }
+if(gallery){
+  gallery.innerHTML = GALERIA.map(function(g,i){
+    return '<button class="'+g.cls+'" data-i="'+i+'" aria-label="Ampliar foto: '+esc(g.cap)+'">'
+      + '<img src="'+g.img+'" alt="'+esc(g.alt)+'" loading="lazy"><span class="cap">'+esc(g.cap)+'</span></button>';
+  }).join("");
+  gallery.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(b) openLb(parseInt(b.getAttribute("data-i"),10));
+  });
+}
+if(lb){
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", function(){ showLb(lbIndex-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ showLb(lbIndex+1); });
+  lb.addEventListener("click", function(e){ if(e.target===lb) closeLb(); });
+}
 document.addEventListener("keydown", function(e){
   if(e.key === "Escape"){ closeModal(); closeLb(); }
-  if(lb.classList.contains("open")){
+  if(lb && lb.classList.contains("open")){
     if(e.key === "ArrowLeft") showLb(lbIndex-1);
     if(e.key === "ArrowRight") showLb(lbIndex+1);
   }
 });
 
 /* ---------------- FAQ ---------------- */
-document.getElementById("faqList").innerHTML = FAQ.map(function(f,i){
-  return '<div class="faq-item"><button aria-expanded="false" aria-controls="faq-a-'+i+'">'+esc(f.q)
-    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>'
-    + '<div class="faq-a" id="faq-a-'+i+'"><p>'+esc(f.a)+'</p></div></div>';
-}).join("");
-document.querySelectorAll(".faq-item").forEach(function(item){
-  var btn = item.querySelector("button"), panel = item.querySelector(".faq-a");
-  btn.addEventListener("click", function(){
-    var isOpen = item.classList.contains("open");
-    document.querySelectorAll(".faq-item.open").forEach(function(o){
-      o.classList.remove("open");
-      o.querySelector(".faq-a").style.maxHeight = "0";
-      o.querySelector("button").setAttribute("aria-expanded","false");
+var faqList = document.getElementById("faqList");
+if(faqList){
+  faqList.innerHTML = FAQ.map(function(f,i){
+    return '<div class="faq-item"><button aria-expanded="false" aria-controls="faq-a-'+i+'">'+esc(f.q)
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>'
+      + '<div class="faq-a" id="faq-a-'+i+'"><p>'+esc(f.a)+'</p></div></div>';
+  }).join("");
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector("button"), panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open");
+        o.querySelector(".faq-a").style.maxHeight = "0";
+        o.querySelector("button").setAttribute("aria-expanded","false");
+      });
+      if(!isOpen){
+        item.classList.add("open");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+        btn.setAttribute("aria-expanded","true");
+      }
     });
-    if(!isOpen){
-      item.classList.add("open");
-      panel.style.maxHeight = panel.scrollHeight + "px";
-      btn.setAttribute("aria-expanded","true");
-    }
   });
-});
+}
 
 /* ---------------- formulário -> WhatsApp ---------------- */
 var destSelect = document.getElementById("f-dest");
-var options = ["Ainda não sei — quero uma sugestão"]
-  .concat(SAIDAS.map(function(s){ return s.nome+" ("+s.quando+")"; }))
-  .concat(DESTINOS.map(function(d){ return d.nome; }));
-destSelect.innerHTML = options.map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; }).join("");
-
+var interestForm = document.getElementById("interestForm");
 function buildMessage(){
+  if(!destSelect) return "";
   var name = document.getElementById("f-name").value.trim();
   var dest = destSelect.value;
   var date = document.getElementById("f-date").value;
@@ -423,24 +448,30 @@ function buildMessage(){
   return lines.join("\n");
 }
 function updatePreview(){
-  document.getElementById("msgPreview").innerHTML = "<b>Sua mensagem</b>" + esc(buildMessage());
+  var prev = document.getElementById("msgPreview");
+  if(prev) prev.innerHTML = "<b>Sua mensagem</b>" + esc(buildMessage());
 }
-["f-name","f-dest","f-date","f-people","f-msg"].forEach(function(id){
-  document.getElementById(id).addEventListener("input", updatePreview);
-  document.getElementById(id).addEventListener("change", updatePreview);
-});
-updatePreview();
-
-document.getElementById("interestForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var nameInput = document.getElementById("f-name");
-  if(!nameInput.value.trim()){
-    document.getElementById("formNote").textContent = "Conta pra gente seu nome para a equipe te atender melhor 🙂";
-    nameInput.focus();
-    return;
-  }
-  window.open(waLink(buildMessage()), "_blank", "noopener");
-});
+if(destSelect && interestForm){
+  var options = ["Ainda não sei — quero uma sugestão"]
+    .concat(SAIDAS.map(function(s){ return s.nome+" ("+s.quando+")"; }))
+    .concat(DESTINOS.map(function(d){ return d.nome; }));
+  destSelect.innerHTML = options.map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; }).join("");
+  ["f-name","f-dest","f-date","f-people","f-msg"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", updatePreview);
+    document.getElementById(id).addEventListener("change", updatePreview);
+  });
+  updatePreview();
+  interestForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nameInput = document.getElementById("f-name");
+    if(!nameInput.value.trim()){
+      document.getElementById("formNote").textContent = "Conta pra gente seu nome para a equipe te atender melhor 🙂";
+      nameInput.focus();
+      return;
+    }
+    window.open(waLink(buildMessage()), "_blank", "noopener");
+  });
+}
 
 
 /* ================================================================
@@ -591,8 +622,9 @@ function tripSinalPct(t){
 
 /* ---------------- próximas saídas (a partir do admin) ---------------- */
 function renderTrips(){
-  var list = publishedTrips();
   var gridEl = document.getElementById("tripsGrid");
+  if(!gridEl) return;
+  var list = publishedTrips();
   if(!list.length){
     gridEl.innerHTML = '<div class="empty"><b>Nenhuma saída aberta no momento</b>Chame a gente no WhatsApp para saber das próximas turmas.</div>';
     return;
@@ -630,17 +662,20 @@ function renderTrips(){
       + '</div></div></article>';
   }).join("");
 }
-document.getElementById("tripsGrid").addEventListener("click", function(e){
-  var b = e.target.closest("[data-book]"); if(!b) return;
-  selectTrip(b.getAttribute("data-book"));
-  goBookingStep(1);
-  document.getElementById("reservas").scrollIntoView({behavior:"smooth"});
-});
+if(staticTripsGrid){
+  staticTripsGrid.addEventListener("click", function(e){
+    var b = e.target.closest("[data-book]"); if(!b) return;
+    selectTrip(b.getAttribute("data-book"));
+    goBookingStep(1);
+    openBookingModal();
+  });
+}
 
 /* ---------------- loja ---------------- */
 function renderProducts(){
-  var list = DATA.products.filter(function(p){ return p.ativo !== false; });
   var el = document.getElementById("productsGrid");
+  if(!el) return;
+  var list = DATA.products.filter(function(p){ return p.ativo !== false; });
   if(!list.length){
     el.innerHTML = '<div class="empty"><b>A loja está sendo preparada</b>Novidades em breve no Instagram @dumastrekk.</div>';
     return;
@@ -663,22 +698,25 @@ function renderProducts(){
       + "</div></article>";
   }).join("");
 }
-document.getElementById("productsGrid").addEventListener("click", function(e){
-  var plus = e.target.closest("[data-qplus]"), minus = e.target.closest("[data-qminus]"), add = e.target.closest("[data-add]");
-  if(plus || minus){
-    var id = (plus||minus).getAttribute(plus ? "data-qplus" : "data-qminus");
-    var out = document.getElementById("qty-"+id);
-    var q = parseInt(out.textContent,10) + (plus ? 1 : -1);
-    out.textContent = Math.min(20, Math.max(1, q));
-    return;
-  }
-  if(add){
-    var pid = add.getAttribute("data-add");
-    var sel = document.querySelector('[data-variant="'+pid+'"]');
-    var qty = parseInt(document.getElementById("qty-"+pid).textContent,10) || 1;
-    addToCart(pid, sel ? sel.value : "", qty);
-  }
-});
+var productsGridEl = document.getElementById("productsGrid");
+if(productsGridEl){
+  productsGridEl.addEventListener("click", function(e){
+    var plus = e.target.closest("[data-qplus]"), minus = e.target.closest("[data-qminus]"), add = e.target.closest("[data-add]");
+    if(plus || minus){
+      var id = (plus||minus).getAttribute(plus ? "data-qplus" : "data-qminus");
+      var out = document.getElementById("qty-"+id);
+      var q = parseInt(out.textContent,10) + (plus ? 1 : -1);
+      out.textContent = Math.min(20, Math.max(1, q));
+      return;
+    }
+    if(add){
+      var pid = add.getAttribute("data-add");
+      var sel = document.querySelector('[data-variant="'+pid+'"]');
+      var qty = parseInt(document.getElementById("qty-"+pid).textContent,10) || 1;
+      addToCart(pid, sel ? sel.value : "", qty);
+    }
+  });
+}
 
 /* ---------------- carrinho ---------------- */
 var cartBuyer = { nome:"", whats:"", entrega:"retirada" };
@@ -713,7 +751,10 @@ function renderCart(){
     body.innerHTML = '<div class="cart-empty"><b>Seu carrinho está vazio</b>Que tal uma mochila nova para a próxima trilha?</div>';
     foot.innerHTML = '<button class="btn btn-brand" style="width:100%" id="cartGoShop">Ver produtos da loja</button>';
     document.getElementById("cartGoShop").addEventListener("click", function(){
-      closeCart(); document.getElementById("loja").scrollIntoView({behavior:"smooth"});
+      closeCart();
+      var lojaEl = document.getElementById("loja");
+      if(lojaEl) lojaEl.scrollIntoView({behavior:"smooth"});
+      else window.location.href = "/loja.html";
     });
     return;
   }
@@ -820,7 +861,22 @@ document.getElementById("checkoutOverlay").addEventListener("click", function(e)
 
 
 /* ---------------- reservas em etapas ---------------- */
+var bookingOverlay = document.getElementById("bookingOverlay");
 var booking = { tripId:null, travelers:1, payType:"sinal", code:null };
+function openBookingModal(){
+  if(!bookingOverlay) return;
+  bookingOverlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeBookingModal(){
+  if(!bookingOverlay) return;
+  bookingOverlay.classList.remove("open");
+  document.body.style.overflow = "";
+}
+if(bookingOverlay){
+  document.getElementById("bookingClose").addEventListener("click", closeBookingModal);
+  bookingOverlay.addEventListener("click", function(e){ if(e.target === bookingOverlay) closeBookingModal(); });
+}
 function bookingTrip(){ return findTrip(booking.tripId) || publishedTrips().filter(function(t){ return !tripSoldOut(t); })[0] || publishedTrips()[0]; }
 function bookingCalc(){
   var t = bookingTrip(); if(!t) return { total:0, due:0, rest:0, pct:30 };
@@ -836,6 +892,7 @@ function selectTrip(id){
   renderBooking();
 }
 function goBookingStep(n){
+  if(!document.getElementById("bookingBox")) return;
   [1,2,3].forEach(function(i){
     document.getElementById("bookingStep"+i).hidden = i !== n;
   });
@@ -846,6 +903,7 @@ function goBookingStep(n){
   });
 }
 function renderBooking(){
+  if(!document.getElementById("bookingBox")) return;
   var list = publishedTrips();
   var current = bookingTrip();
   if(current) booking.tripId = current.id;
@@ -871,94 +929,95 @@ function renderBooking(){
     '<label class="radio-card"><input type="radio" name="payType" value="sinal"'+(booking.payType==="sinal"?" checked":"")+'><span><b>Pagar o sinal agora — '+money(Math.round(c.total*c.pct)/100)+'</b><span>'+c.pct+'% do total para garantir as vagas. Restante de '+money(c.total - Math.round(c.total*c.pct)/100)+' a combinar com a equipe.</span></span></label>'
     + '<label class="radio-card"><input type="radio" name="payType" value="total"'+(booking.payType==="total"?" checked":"")+'><span><b>Pagar o valor total agora — '+money(c.total)+'</b><span>Tudo resolvido de uma vez, sem saldo restante.</span></span></label>';
 }
-document.getElementById("tripChoices").addEventListener("click", function(e){
-  var b = e.target.closest("[data-choice]"); if(b && !b.disabled) selectTrip(b.getAttribute("data-choice"));
-});
-document.getElementById("travelersPlus").addEventListener("click", function(){
-  var t = bookingTrip(); var max = t ? Math.max(1, Number(t.vagasRestantes)||1) : 20;
-  booking.travelers = Math.min(max, booking.travelers + 1); booking.code = null; renderBooking();
-});
-document.getElementById("travelersMinus").addEventListener("click", function(){
-  booking.travelers = Math.max(1, booking.travelers - 1); booking.code = null; renderBooking();
-});
-document.getElementById("payOptions").addEventListener("change", function(e){
-  if(e.target.name === "payType"){ booking.payType = e.target.value; booking.code = null; }
-});
-document.getElementById("toStep2").addEventListener("click", function(){
-  var t = bookingTrip();
-  if(!t || tripSoldOut(t)){ toast("Escolha uma saída com vagas abertas."); return; }
-  goBookingStep(2);
-});
-document.getElementById("backStep1").addEventListener("click", function(){ goBookingStep(1); });
-document.getElementById("backStep2").addEventListener("click", function(){ goBookingStep(2); });
-document.getElementById("newBooking").addEventListener("click", function(){
-  booking.code = null; booking.result = null; booking.resultKey = null; booking.travelers = 1; booking.payType = "sinal";
-  renderBooking(); goBookingStep(1);
-});
-document.getElementById("toStep3").addEventListener("click", async function(){
-  var name = document.getElementById("r-name").value.trim();
-  var whats = document.getElementById("r-whats").value.trim();
-  var email = document.getElementById("r-email").value.trim();
-  var notes = document.getElementById("r-notes").value.trim();
-  var err = document.getElementById("bookingError");
-  var problem = !name ? "Informe o nome do responsável pela reserva."
-    : whats.replace(/\D/g,"").length < 10 ? "Informe um WhatsApp válido com DDD."
-    : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Informe um e-mail válido."
-    : "";
-  if(problem){ err.textContent = problem; err.classList.add("show"); return; }
-  err.classList.remove("show");
-  var t = bookingTrip(), c = bookingCalc();
-  var key = [t.id, booking.travelers, booking.payType, name, whats, email, notes].join("|");
-  var result = booking.resultKey === key ? booking.result : null;
-  if(!result){
-    var btn = document.getElementById("toStep3");
-    btn.disabled = true; btn.textContent = "Criando reserva…";
-    try{
-      result = await api("/api/reservations", { method:"POST", body:{
-        tripId: t.id, travelers: booking.travelers, payType: booking.payType,
-        nome: name, whatsapp: whats, email: email, notes: notes
-      }});
-      booking.result = result; booking.resultKey = key; booking.code = result.code;
-    }catch(e){
-      err.textContent = e.message; err.classList.add("show");
+if(document.getElementById("bookingBox")){
+  document.getElementById("tripChoices").addEventListener("click", function(e){
+    var b = e.target.closest("[data-choice]"); if(b && !b.disabled) selectTrip(b.getAttribute("data-choice"));
+  });
+  document.getElementById("travelersPlus").addEventListener("click", function(){
+    var t = bookingTrip(); var max = t ? Math.max(1, Number(t.vagasRestantes)||1) : 20;
+    booking.travelers = Math.min(max, booking.travelers + 1); booking.code = null; renderBooking();
+  });
+  document.getElementById("travelersMinus").addEventListener("click", function(){
+    booking.travelers = Math.max(1, booking.travelers - 1); booking.code = null; renderBooking();
+  });
+  document.getElementById("payOptions").addEventListener("change", function(e){
+    if(e.target.name === "payType"){ booking.payType = e.target.value; booking.code = null; }
+  });
+  document.getElementById("toStep2").addEventListener("click", function(){
+    var t = bookingTrip();
+    if(!t || tripSoldOut(t)){ toast("Escolha uma saída com vagas abertas."); return; }
+    goBookingStep(2);
+  });
+  document.getElementById("backStep1").addEventListener("click", function(){ goBookingStep(1); });
+  document.getElementById("backStep2").addEventListener("click", function(){ goBookingStep(2); });
+  document.getElementById("newBooking").addEventListener("click", function(){
+    booking.code = null; booking.result = null; booking.resultKey = null; booking.travelers = 1; booking.payType = "sinal";
+    renderBooking(); goBookingStep(1);
+  });
+  document.getElementById("toStep3").addEventListener("click", async function(){
+    var name = document.getElementById("r-name").value.trim();
+    var whats = document.getElementById("r-whats").value.trim();
+    var email = document.getElementById("r-email").value.trim();
+    var notes = document.getElementById("r-notes").value.trim();
+    var err = document.getElementById("bookingError");
+    var problem = !name ? "Informe o nome do responsável pela reserva."
+      : whats.replace(/\D/g,"").length < 10 ? "Informe um WhatsApp válido com DDD."
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Informe um e-mail válido."
+      : "";
+    if(problem){ err.textContent = problem; err.classList.add("show"); return; }
+    err.classList.remove("show");
+    var t = bookingTrip(), c = bookingCalc();
+    var key = [t.id, booking.travelers, booking.payType, name, whats, email, notes].join("|");
+    var result = booking.resultKey === key ? booking.result : null;
+    if(!result){
+      var btn = document.getElementById("toStep3");
+      btn.disabled = true; btn.textContent = "Criando reserva…";
+      try{
+        result = await api("/api/reservations", { method:"POST", body:{
+          tripId: t.id, travelers: booking.travelers, payType: booking.payType,
+          nome: name, whatsapp: whats, email: email, notes: notes
+        }});
+        booking.result = result; booking.resultKey = key; booking.code = result.code;
+      }catch(e){
+        err.textContent = e.message; err.classList.add("show");
+        btn.disabled = false; btn.textContent = "Ver resumo e pagar →";
+        return;
+      }
       btn.disabled = false; btn.textContent = "Ver resumo e pagar →";
-      return;
     }
-    btn.disabled = false; btn.textContent = "Ver resumo e pagar →";
-  }
-  var total = result.total, due = result.due, rest = total - due;
-  var payLabel = booking.payType === "total" ? "Valor total" : "Sinal ("+result.deposit_percent+"%)";
-  document.getElementById("bookingSummary").innerHTML =
-    '<div class="summary"><dl>'
-    + "<div><dt>Roteiro</dt><dd>"+esc(t.nome)+"</dd></div>"
-    + "<div><dt>Data</dt><dd>"+esc(fmtRange(t))+(t.duracao?" · "+esc(t.duracao):"")+"</dd></div>"
-    + (t.local ? "<div><dt>Local</dt><dd>"+esc(t.local)+"</dd></div>" : "")
-    + "<div><dt>Viajantes</dt><dd>"+booking.travelers+" × "+money(t.preco)+"</dd></div>"
-    + "<div><dt>Responsável</dt><dd>"+esc(name)+"</dd></div>"
-    + "<div><dt>WhatsApp / e-mail</dt><dd>"+esc(whats)+"<br>"+esc(email)+"</dd></div>"
-    + (notes ? "<div><dt>Observações</dt><dd>"+esc(notes)+"</dd></div>" : "")
-    + "<div><dt>Valor total da reserva</dt><dd>"+money(total)+"</dd></div>"
-    + (rest > 0 ? "<div><dt>Restante a combinar</dt><dd>"+money(rest)+"</dd></div>" : "")
-    + '<div class="due"><dt>'+payLabel+" a pagar agora</dt><dd>"+money(due)+"</dd></div>"
-    + "</dl></div>"
-    + ((t.caracteristicas||[]).length ? '<ul class="highlights">'+t.caracteristicas.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>" : "");
-  var payment = result.payment || {};
-  var checkoutHref = safeUrl(payment.checkout_url);
-  var waHref = safeUrl(result.whatsapp_url || payment.whatsapp_url) || "#";
-  document.getElementById("bookingPayment").innerHTML =
-    '<div class="status-box"><span style="color:var(--muted);font-weight:700">Código da reserva</span>'
-    + '<div class="code">'+esc(result.code)+'</div>'
-    + (checkoutHref
-      ? '<p><b>Status: aguardando confirmação do pagamento.</b> Pague '+money(due)+' com Pix ou cartão no Mercado Pago. A confirmação das vagas é automática quando o pagamento é aprovado.</p>'
-        + '<div class="pay-methods"><span>Pix</span><span>Cartão de crédito</span><span>Mercado Pago</span></div>'
-        + '<a class="btn btn-brand" style="width:100%;margin-bottom:10px" target="_blank" rel="noopener" href="'+esc(checkoutHref)+'">Pagar '+money(due)+' com Pix ou cartão no Mercado Pago ↗</a>'
-      : '<p><b>Status: aguardando link de pagamento.</b> Envie a reserva pelo WhatsApp: a equipe responde com o link de pagamento do Mercado Pago (Pix ou cartão) no valor de '+money(due)+' e confirma suas vagas.</p>'
-        + '<div class="pay-methods"><span>Pix</span><span>Cartão de crédito</span><span>Mercado Pago</span></div>')
-    + '<a class="btn btn-wa" style="width:100%" target="_blank" rel="noopener" href="'+esc(waHref)+'">Enviar reserva e comprovante no WhatsApp</a>'
-    + '<p class="form-note" style="text-align:left">Guarde o código '+esc(result.code)+'. As vagas são confirmadas após o pagamento no Mercado Pago.</p></div>';
-  goBookingStep(3);
-  document.getElementById("reservas").scrollIntoView({behavior:"smooth"});
-});
+    var total = result.total, due = result.due, rest = total - due;
+    var payLabel = booking.payType === "total" ? "Valor total" : "Sinal ("+result.deposit_percent+"%)";
+    document.getElementById("bookingSummary").innerHTML =
+      '<div class="summary"><dl>'
+      + "<div><dt>Roteiro</dt><dd>"+esc(t.nome)+"</dd></div>"
+      + "<div><dt>Data</dt><dd>"+esc(fmtRange(t))+(t.duracao?" · "+esc(t.duracao):"")+"</dd></div>"
+      + (t.local ? "<div><dt>Local</dt><dd>"+esc(t.local)+"</dd></div>" : "")
+      + "<div><dt>Viajantes</dt><dd>"+booking.travelers+" × "+money(t.preco)+"</dd></div>"
+      + "<div><dt>Responsável</dt><dd>"+esc(name)+"</dd></div>"
+      + "<div><dt>WhatsApp / e-mail</dt><dd>"+esc(whats)+"<br>"+esc(email)+"</dd></div>"
+      + (notes ? "<div><dt>Observações</dt><dd>"+esc(notes)+"</dd></div>" : "")
+      + "<div><dt>Valor total da reserva</dt><dd>"+money(total)+"</dd></div>"
+      + (rest > 0 ? "<div><dt>Restante a combinar</dt><dd>"+money(rest)+"</dd></div>" : "")
+      + '<div class="due"><dt>'+payLabel+" a pagar agora</dt><dd>"+money(due)+"</dd></div>"
+      + "</dl></div>"
+      + ((t.caracteristicas||[]).length ? '<ul class="highlights">'+t.caracteristicas.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>" : "");
+    var payment = result.payment || {};
+    var checkoutHref = safeUrl(payment.checkout_url);
+    var waHref = safeUrl(result.whatsapp_url || payment.whatsapp_url) || "#";
+    document.getElementById("bookingPayment").innerHTML =
+      '<div class="status-box"><span style="color:var(--muted);font-weight:700">Código da reserva</span>'
+      + '<div class="code">'+esc(result.code)+'</div>'
+      + (checkoutHref
+        ? '<p><b>Status: aguardando confirmação do pagamento.</b> Pague '+money(due)+' com Pix ou cartão no Mercado Pago. A confirmação das vagas é automática quando o pagamento é aprovado.</p>'
+          + '<div class="pay-methods"><span>Pix</span><span>Cartão de crédito</span><span>Mercado Pago</span></div>'
+          + '<a class="btn btn-brand" style="width:100%;margin-bottom:10px" target="_blank" rel="noopener" href="'+esc(checkoutHref)+'">Pagar '+money(due)+' com Pix ou cartão no Mercado Pago ↗</a>'
+        : '<p><b>Status: aguardando link de pagamento.</b> Envie a reserva pelo WhatsApp: a equipe responde com o link de pagamento do Mercado Pago (Pix ou cartão) no valor de '+money(due)+' e confirma suas vagas.</p>'
+          + '<div class="pay-methods"><span>Pix</span><span>Cartão de crédito</span><span>Mercado Pago</span></div>')
+      + '<a class="btn btn-wa" style="width:100%" target="_blank" rel="noopener" href="'+esc(waHref)+'">Enviar reserva e comprovante no WhatsApp</a>'
+      + '<p class="form-note" style="text-align:left">Guarde o código '+esc(result.code)+'. As vagas são confirmadas após o pagamento no Mercado Pago.</p></div>';
+    goBookingStep(3);
+  });
+}
 
 
 /* ---------------- administração ---------------- */
@@ -1213,6 +1272,7 @@ function renderAllPublic(){
   renderTrips(); renderProducts(); renderBooking(); renderCart(); applySettingsLinks(); updateDestOptions();
 }
 function updateDestOptions(){
+  if(!destSelect) return;
   var current = destSelect.value;
   var opts = ["Ainda não sei — quero uma sugestão"]
     .concat(publishedTrips().map(function(t){ return t.nome + " (" + fmtRange(t) + ")"; }))
@@ -1429,7 +1489,7 @@ function bindAdmin(){
   });
 }
 document.addEventListener("keydown", function(e){
-  if(e.key === "Escape"){ closeCart(); closeAdmin(); document.getElementById("checkoutOverlay").classList.remove("open"); }
+  if(e.key === "Escape"){ closeCart(); closeAdmin(); closeBookingModal(); document.getElementById("checkoutOverlay").classList.remove("open"); }
 });
 
 /* inicialização loja/reservas/admin: dados do PostgreSQL via API */

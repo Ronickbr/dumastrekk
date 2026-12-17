@@ -32,6 +32,7 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'Rota não encontrad
 
 const publicDir = path.join(__dirname, '..', 'public');
 app.use(express.static(publicDir, { maxAge: '1h', index: false }));
+app.get(['/loja', '/loja/'], (req, res) => res.sendFile(path.join(publicDir, 'loja.html')));
 app.get('*', (req, res) => res.sendFile(path.join(publicDir, 'index.html')));
 
 // Tratamento de erros em JSON (sem vazar detalhes internos).
